@@ -1,0 +1,57 @@
+name: Build Windows EXE
+
+on:
+  push:
+    branches: [main, master]
+  workflow_dispatch:  # Allow manual trigger from Actions tab
+
+jobs:
+  build:
+    runs-on: windows-latest
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Install Qt 6.8.0
+        uses: jurplel/install-qt-action@v4
+        with:
+          version: '6.8.0'
+          arch: win64_msvc2022_64
+          modules: 'qtcharts qtsvg'
+
+      - name: Setup MSVC
+        uses: ilammy/msvc-dev-cmd@v1
+        with:
+          arch: amd64
+
+      - name: Configure CMake
+        run: |
+          cd win/MiaoTie.Windows
+          cmake -B build -G "Visual Studio 17 2022" -A x64 -DCMAKE_PREFIX_PATH="${{ env.Qt6_DIR }}"
+
+      - name: Build Release
+        run: |
+          cd win/MiaoTie.Windows
+          cmake --build build --config Release --parallel $env:NUMBER_OF_PROCESSORS
+
+      - name: Deploy Qt DLLs
+        run: |
+          cd win/MiaoTie.Windows
+          windeployqt build/Release/MiaoTie.exe --no-translations
+
+      - name: Package
+        run: |
+          mkdir artifact/MiaoTie
+          copy win\MiaoTie.Windows\build\Release\*.exe artifact\MiaoTie\
+          copy win\MiaoTie.Windows\build\Release\*.dll artifact\MiaoTie\
+          xcopy /E /I win\MiaoTie.Windows\build\Release\platforms artifact\MiaoTie\platforms
+          xcopy /E /I win\MiaoTie.Windows\build\Release\imageformats artifact\MiaoTie\imageformats
+          xcopy /E /I win\MiaoTie.Windows\build\Release\styles artifact\MiaoTie\styles
+          if exist win\MiaoTie.Windows\resources copy win\MiaoTie.Windows\resources\* artifact\MiaoTie\
+
+      - name: Upload artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: MiaoTie-Windows
+          path: artifact/MiaoTie/

@@ -1,0 +1,48 @@
+name: MiaoTie
+options:
+  bundleIdPrefix: com
+  deploymentTarget:
+    macOS: "14.0"
+  xcodeVersion: "16.0"
+  generateEmptyDirectories: true
+
+settings:
+  base:
+    SWIFT_VERSION: "5.0"
+
+targets:
+  MiaoTie:
+    type: application
+    platform: macOS
+    sources:
+      - path: Sources/MiaoTie
+    resources:
+      - path: Sources/MiaoTie/Resources
+        includes:
+          - "*.png"
+          - "*.icns"
+          - "*.jpeg"
+          - "*.js"
+          - "*.css"
+        excludes:
+          - AppIcon.iconset/*
+    settings:
+      base:
+        INFOPLIST_FILE: Resources/Info.plist
+        GENERATE_INFOPLIST_FILE: NO
+        PRODUCT_BUNDLE_IDENTIFIER: com.miaotie.app
+        PRODUCT_NAME: 妙贴
+        CODE_SIGN_ENTITLEMENTS: Resources/MiaoTie.entitlements
+        ENABLE_HARDENED_RUNTIME: $(ENABLE_HARDENED_RUNTIME_$(CONFIGURATION))
+        ENABLE_HARDENED_RUNTIME_Debug: YES
+        ENABLE_HARDENED_RUNTIME_Release: YES
+    entitlements:
+      path: Resources/MiaoTie.entitlements
+    preBuildScripts:
+      - name: "SwiftLint"
+        script: |
+          if command -v swiftlint >/dev/null 2>&1; then
+            swiftlint lint --quiet
+          fi
+        basedOnDependencyAnalysis: false
+

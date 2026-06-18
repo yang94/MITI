@@ -1,0 +1,56 @@
+included:
+  - Sources/MiaoTie
+
+excluded:
+  - .build
+  - Package.swift
+
+opt_in_rules:
+  - closure_end_indentation
+  - closure_spacing
+  - empty_count
+  - explicit_init
+  - first_where
+  - force_unwrapping
+  - implicitly_unwrapped_optional
+  - overridden_super_call
+  - private_outlet
+  - vertical_whitespace_closing_braces
+  - weak_delegate
+  - private_action
+  - unavailable_function
+  - pattern_matching_keywords
+  - literal_expression_end_indentation
+  - let_var_whitespace
+  - joined_default_parameter
+  - contains_over_first_not_nil
+  - unused_closure_parameter
+
+disabled_rules:
+  - trailing_whitespace
+  - todo
+
+type_body_length:
+  warning: 300
+  error: 400
+
+file_length:
+  warning: 400
+  error: 500
+
+function_body_length:
+  warning: 30
+  error: 50
+
+line_length:
+  warning: 120
+  error: 150
+
+identifier_name:
+  min_length:
+    warning: 2
+  excluded:
+    - id
+    - x
+    - y
+    - z

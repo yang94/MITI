@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+    <key>CFBundleName</key>
+    <string>妙贴</string>
+    <key>CFBundleDisplayName</key>
+    <string>妙贴</string>
+    <key>CFBundleIdentifier</key>
+    <string>com.miaotie.app</string>
+    <key>CFBundleVersion</key>
+    <string>1</string>
+    <key>CFBundleShortVersionString</key>
+    <string>1.0</string>
+    <key>CFBundlePackageType</key>
+    <string>APPL</string>
+    <key>CFBundleExecutable</key>
+    <string>$(EXECUTABLE_NAME)</string>
+    <key>CFBundleIconFile</key>
+    <string>AppIcon</string>
+    <key>LSMinimumSystemVersion</key>
+    <string>14.0</string>
+    <key>LSUIElement</key>
+    <true/>
+    <key>NSHighResolutionCapable</key>
+    <true/>
+    <key>NSAppleEventsUsageDescription</key>
+    <string>妙贴需要控制其他应用以实现自动粘贴功能——将剪贴板内容直接粘贴到您当前使用的应用中。</string>
+    <key>NSScreenCaptureUsageDescription</key>
+    <string>妙贴需要屏幕录制权限才能进行截图和标注。</string>
+</dict>
+</plist>
